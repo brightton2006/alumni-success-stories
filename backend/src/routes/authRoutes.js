@@ -97,10 +97,10 @@ function resolveOAuthUrls(req, stateObj = null) {
     frontendUrl = stateObj.frontendUrl;
   } else if (isLocal) {
     frontendUrl = 'http://localhost:5173';
-  } else if (process.env.FRONTEND_URL) {
+  } else if (process.env.FRONTEND_URL && !process.env.FRONTEND_URL.includes('localhost')) {
     frontendUrl = process.env.FRONTEND_URL;
   } else {
-    frontendUrl = `${protocol}://${host}`;
+    frontendUrl = 'https://alumni-success-stories-frontend.onrender.com';
   }
 
   // Remove any trailing slashes from frontendUrl
@@ -904,7 +904,15 @@ export async function ssoCallbackHandler(req, res) {
   const token = req.query.token || req.query.sso_token || req.body?.token || req.query.email_id || req.query.email;
   const error = req.query.error;
   const error_description = req.query.error_description;
-  const frontendUrl = process.env.FRONTEND_URL || 'https://alumni-success-stories-frontend.onrender.com';
+  
+  const host = req.get('host') || '';
+  const isLocal = host.includes('localhost') || host.includes('127.0.0.1');
+  let frontendUrl = process.env.FRONTEND_URL || 'https://alumni-success-stories-frontend.onrender.com';
+  if (!isLocal && frontendUrl.includes('localhost')) {
+    frontendUrl = 'https://alumni-success-stories-frontend.onrender.com';
+  }
+  frontendUrl = frontendUrl.replace(/\/+$/, '');
+
   const clientSecret = process.env.SSO_CLIENT_SECRET || process.env.SEED || '1xGzQKCekHbGLjAWqsB7vFzMJNpi+LjHscIMfeCpl5g=';
 
   if (error || !token) {
