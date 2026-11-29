@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
-    "generate-sso-link": "node src/scripts/generateSsoLink.js"
+    "generate-sso-link": "node src/scripts/generateSsoLink.js",
+    "decrypt-sso-token": "node src/scripts/decryptSsoToken.js"
   },
   "dependencies": {
     "@dagrejs/dagre": "^3.1.1",

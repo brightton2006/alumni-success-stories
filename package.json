@@ -8,7 +8,9 @@
     "frontend": "npm run dev --prefix frontend",
     "backend": "npm run dev --prefix backend",
     "build": "npm run build --prefix frontend",
-    "start": "npm run start --prefix backend"
+    "start": "npm run start --prefix backend",
+    "generate-sso-link": "npm run generate-sso-link --prefix backend",
+    "decrypt-sso-token": "npm run decrypt-sso-token --prefix backend"
   },
   "dependencies": {
     "concurrently": "^10.0.5"

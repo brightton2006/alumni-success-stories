@@ -14,7 +14,8 @@ const rootEnvPath = path.resolve(__dirname, '../../.env');
 const localEnvPath = path.resolve(__dirname, '../.env');
 if (fs.existsSync(rootEnvPath)) {
   dotenv.config({ path: rootEnvPath });
-} else {
+}
+if (fs.existsSync(localEnvPath)) {
   dotenv.config({ path: localEnvPath });
 }
 
@@ -100,7 +101,17 @@ import { mysqlDb } from './mysql.js';
 
 // API Routes Setup
 app.use('/api/auth', authRoutes);
-app.get('/api/stories/sso', ssoCallbackHandler);
+
+// SSO Callbacks (handles all callback path variations for Alumni Success Stories)
+app.all('/sso', ssoCallbackHandler);
+app.all('/api/sso', ssoCallbackHandler);
+app.all('/sso/callback', ssoCallbackHandler);
+app.all('/api/auth/sso/callback', ssoCallbackHandler);
+app.all('/api/stories/sso', ssoCallbackHandler);
+app.all('/alumnimain/api/nec/sso', ssoCallbackHandler);
+app.all('/api/nec/sso', ssoCallbackHandler);
+app.all('/nec/sso', ssoCallbackHandler);
+
 app.use('/api/users', userRoutes);
 app.use('/api/stories', userStoryRoutes);
 app.use('/api/stories', publicStoryRoutes);
@@ -122,11 +133,15 @@ app.get('/api/user-by-email', async (req, res) => {
 
   let cleanEmail = email;
 
-  // 1. If SEED is configured, attempt vaave-sso-sdk token decryption
-  if (process.env.SEED) {
+  // 1. If SSO secret is configured, attempt vaave-sso-sdk token decryption
+  const ssoSecret = process.env.SSO_CLIENT_SECRET || process.env.SEED || '1xGzQKCekHbGLjAWqsB7vFzMJNpi+LjHscIMfeCpl5g=';
+  if (ssoSecret) {
     try {
       const decodedEmail = decodeURIComponent(email);
-      const decrypted = await decryptSSOToken(decodedEmail, process.env.SEED);
+      let decrypted = await decryptSSOToken(decodedEmail, ssoSecret);
+      if (!decrypted?.success && decodedEmail !== email) {
+        decrypted = await decryptSSOToken(email, ssoSecret);
+      }
       if (decrypted && decrypted.details) {
         cleanEmail = decrypted.details.email || decrypted.details.email_id || decrypted.details.sub || decodedEmail;
       }
