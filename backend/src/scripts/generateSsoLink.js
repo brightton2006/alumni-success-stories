@@ -14,34 +14,26 @@ const serverDomain = process.env.SSO_SERVER_DOMAIN || 'alumni.nec.edu.in';
 const clientId = process.argv[3] || process.env.SSO_CLIENT_ID || 'pmGbbv39yFwZfOB6';
 const customRedirect = process.argv[2];
 
-const defaultRedirectUrl = 'https://necalumni.nec.edu.in/alumnimain/api/nec/sso';
+const defaultRedirectUrl = 'https://alumni-success-stories-backend.onrender.com/sso';
 
 const targets = customRedirect ? [
   { name: 'Custom Redirect', url: customRedirect }
 ] : [
   {
-    name: 'NEC Alumni Portal SSO Callback (Default / College Domain)',
-    url: 'https://necalumni.nec.edu.in/alumnimain/api/nec/sso'
-  },
-  {
-    name: 'Render Backend SSO Callback (Recommended)',
-    url: 'https://alumni-success-stories-backend.onrender.com/api/auth/sso/callback'
-  },
-  {
-    name: 'Render Backend NEC Alumni Path (/alumnimain/api/nec/sso)',
-    url: 'https://alumni-success-stories-backend.onrender.com/alumnimain/api/nec/sso'
-  },
-  {
-    name: 'Render Backend Root Callback (/sso)',
+    name: 'Alumni Project Render Backend /sso Callback (Recommended)',
     url: 'https://alumni-success-stories-backend.onrender.com/sso'
   },
   {
-    name: 'Render Frontend Login Page',
+    name: 'Alumni Project Render Backend /api/auth/sso/callback',
+    url: 'https://alumni-success-stories-backend.onrender.com/api/auth/sso/callback'
+  },
+  {
+    name: 'Alumni Project Render Frontend Login Direct',
     url: 'https://alumni-success-stories-frontend.onrender.com/login'
   },
   {
-    name: 'Localhost Backend Dev (/api/auth/sso/callback)',
-    url: 'http://localhost:5000/api/auth/sso/callback'
+    name: 'Localhost Backend Dev (/sso)',
+    url: 'http://localhost:5000/sso'
   },
   {
     name: 'Localhost Frontend Dev (/login)',
@@ -50,22 +42,22 @@ const targets = customRedirect ? [
 ];
 
 console.log('\n======================================================');
-console.log('   NEC ALUMNI VAAVE SSO LINK GENERATOR');
+console.log('   NEC ALUMNI SUCCESS STORIES - VAAVE SSO LINK');
 console.log('======================================================');
 console.log(`SSO Server Domain : ${serverDomain}`);
 console.log(`Client ID         : ${clientId}`);
 console.log(`Client Secret     : ${process.env.SSO_CLIENT_SECRET || process.env.SEED || '1xGzQKCekHbGLjAWqsB7vFzMJNpi+LjHscIMfeCpl5g='}\n`);
 
-// Print primary URL for the user's specific request
+// Primary SSO URL for the Alumni project
 const primaryResult = buildSSORedirectURL({
   server_domain: serverDomain,
   client_id: clientId,
   redirect_url: defaultRedirectUrl
 });
 
-console.log('>>> PRIMARY REDIRECT LINK (as requested):');
-console.log(`    Redirect URL : ${defaultRedirectUrl}`);
-console.log(`    SSO Auth URL : ${primaryResult.url}\n`);
+console.log('>>> OFFICIAL ALUMNI PROJECT SSO LINK:');
+console.log(`    Callback Target : ${defaultRedirectUrl}`);
+console.log(`    SSO Login Link  : ${primaryResult.url}\n`);
 
 console.log('------------------------------------------------------');
 console.log('All Target Options:');

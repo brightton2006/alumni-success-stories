@@ -39,7 +39,6 @@ export const LoginPage: React.FC = () => {
     const tokenParam = searchParams.get('token') || searchParams.get('sso_token');
     const userParam = searchParams.get('user');
     const redirectParam = searchParams.get('redirect');
-    const emailParam = searchParams.get('email') || searchParams.get('email_id');
 
     if (errorParam) {
       setError(decodeURIComponent(errorParam));
@@ -55,30 +54,9 @@ export const LoginPage: React.FC = () => {
       } catch (err) {
         setError('Failed to process sign-in response.');
       }
-    } else if (tokenParam || emailParam) {
-      // Returning directly from SSO with token or email parameter
-      const identifier = tokenParam || emailParam;
-      setSubmitting(true);
-      fetchJsonSafely(`/api/user-by-email?email=${encodeURIComponent(identifier!)}`)
-        .then((res) => {
-          if (res.ok && res.data?.token && (res.data?.user || res.data?.id)) {
-            const userData = res.data.user || res.data;
-            login(res.data.token, userData);
-            if (redirectParam) {
-              navigate(redirectParam);
-            } else {
-              navigate(userData.role === 'ADMIN' ? '/admin' : '/dashboard');
-            }
-          } else {
-            setError(res.data?.error || 'Could not verify alumni session from SSO.');
-          }
-        })
-        .catch(() => {
-          setError('Network error verifying SSO credentials.');
-        })
-        .finally(() => {
-          setSubmitting(false);
-        });
+    } else if (tokenParam && !userParam) {
+      // If returning directly from Vaave SSO with raw token, forward to backend SSO callback to decrypt and authenticate
+      window.location.href = `/api/auth/sso/callback?token=${encodeURIComponent(tokenParam)}${redirectParam ? `&redirect=${encodeURIComponent(redirectParam)}` : ''}`;
     }
   }, [searchParams, login, navigate]);
 
