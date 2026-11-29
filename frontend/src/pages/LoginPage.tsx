@@ -56,9 +56,12 @@ export const LoginPage: React.FC = () => {
       }
     } else if (tokenParam && !userParam) {
       // If returning directly from Vaave SSO with raw token, forward to backend SSO callback to decrypt and authenticate
-      window.location.href = `/api/auth/sso/callback?token=${encodeURIComponent(tokenParam)}${redirectParam ? `&redirect=${encodeURIComponent(redirectParam)}` : ''}`;
+      const backendBase = import.meta.env.VITE_API_URL || 'https://alumni-success-stories-backend.onrender.com';
+      window.location.href = `${backendBase}/sso?token=${encodeURIComponent(tokenParam)}${redirectParam ? `&redirect=${encodeURIComponent(redirectParam)}` : ''}`;
     }
   }, [searchParams, login, navigate]);
+
+  const isAuthenticatingSso = Boolean(searchParams.get('token') || searchParams.get('sso_token')) && !error;
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -216,19 +219,11 @@ export const LoginPage: React.FC = () => {
     }
   };
 
-  const handleSsoLogin = async () => {
+  const handleSsoLogin = () => {
     setError(null);
     setSsoSubmitting(true);
-    try {
-      const res = await fetchJsonSafely('/api/auth/sso/url');
-      if (res.ok && res.data?.url) {
-        window.location.href = res.data.url;
-      } else {
-        window.location.href = 'https://alumni.nec.edu.in/sso/auth/pmGbbv39yFwZfOB6/aHR0cHM6Ly9hbHVtbmktc3VjY2Vzcy1zdG9yaWVzLWJhY2tlbmQub25yZW5kZXIuY29tL2FwaS9hdXRoL3Nzby9jYWxsYmFjaw==';
-      }
-    } catch {
-      window.location.href = 'https://alumni.nec.edu.in/sso/auth/pmGbbv39yFwZfOB6/aHR0cHM6Ly9hbHVtbmktc3VjY2Vzcy1zdG9yaWVzLWJhY2tlbmQub25yZW5kZXIuY29tL2FwaS9hdXRoL3Nzby9jYWxsYmFjaw==';
-    }
+    // Official NEC Alumni Success Stories SSO link
+    window.location.href = 'https://alumni.nec.edu.in/sso/auth/pmGbbv39yFwZfOB6/aHR0cHM6Ly9hbHVtbmktc3VjY2Vzcy1zdG9yaWVzLWJhY2tlbmQub25yZW5kZXIuY29tL3Nzbw==';
   };
 
   const handleCustomClientIdSubmit = async (e: React.FormEvent) => {
@@ -310,6 +305,15 @@ export const LoginPage: React.FC = () => {
           <div className="mb-5 p-3 rounded-md bg-red-50 border border-red-200 text-red-600 text-xs font-medium flex items-start gap-2.5 animate-fadeIn">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <span className="leading-snug">{error}</span>
+          </div>
+        )}
+
+        {/* SSO Progress Indicator */}
+        {isAuthenticatingSso && (
+          <div className="mb-6 p-6 rounded-lg bg-indigo-50 border border-indigo-200 text-center animate-fadeIn">
+            <div className="w-8 h-8 border-3 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+            <p className="text-xs font-bold text-slate-800">Authenticating with NEC Alumni Portal...</p>
+            <p className="text-[11px] text-slate-500 mt-1">Opening Alumni Success Stories Dashboard</p>
           </div>
         )}
 
