@@ -20,6 +20,7 @@ if (fs.existsSync(localEnvPath)) {
 }
 
 import authRoutes, { ssoCallbackHandler } from './routes/authRoutes.js';
+import successStoriesRoutes from './routes/sso/successStories.routes.js';
 import userRoutes from './routes/userRoutes.js';
 import publicStoryRoutes from './routes/publicStoryRoutes.js';
 import userStoryRoutes from './routes/userStoryRoutes.js';
@@ -96,12 +97,16 @@ app.post('/api/upload', authenticateUser, upload.single('image'), (req, res) => 
 // API Routes Setup
 app.use('/api/auth', authRoutes);
 
-// SSO Callbacks (handles all callback path variations for Alumni Success Stories)
+// Vaave SSO Routes (directs user to Dashboard)
+app.use('/api/stories', successStoriesRoutes);
+app.use('/api/dashboard', successStoriesRoutes);
+app.use('/dashboard', successStoriesRoutes);
+
+// SSO Callbacks (handles other callback path variations for Alumni Success Stories)
 app.all('/sso', ssoCallbackHandler);
 app.all('/api/sso', ssoCallbackHandler);
 app.all('/sso/callback', ssoCallbackHandler);
 app.all('/api/auth/sso/callback', ssoCallbackHandler);
-app.all('/api/stories/sso', ssoCallbackHandler);
 app.all('/alumnimain/api/nec/sso', ssoCallbackHandler);
 app.all('/alumnimain/api/nec/sso/newsite', ssoCallbackHandler);
 app.all('/api/nec/sso', ssoCallbackHandler);

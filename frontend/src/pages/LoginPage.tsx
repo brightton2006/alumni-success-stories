@@ -39,17 +39,61 @@ export const LoginPage: React.FC = () => {
     const tokenParam = searchParams.get('token') || searchParams.get('sso_token');
     const userParam = searchParams.get('user');
     const redirectParam = searchParams.get('redirect');
+    const emailParam = searchParams.get('email');
 
     if (errorParam) {
       setError(decodeURIComponent(errorParam));
+    } else if (emailParam) {
+      // 1. Read and decode the Base64 email parameter
+      let decodedEmail = '';
+      try {
+        decodedEmail = atob(emailParam);
+      } catch {
+        try {
+          decodedEmail = atob(decodeURIComponent(emailParam));
+        } catch {
+          decodedEmail = decodeURIComponent(emailParam);
+        }
+      }
+
+      // 2. Validate the email format
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const cleanEmail = decodedEmail.trim();
+
+      if (!cleanEmail || !emailRegex.test(cleanEmail)) {
+        setError('Invalid alumni email address received from SSO.');
+        return;
+      }
+
+      // 3. Integrate with existing authentication flow & establish valid session
+      setSubmitting(true);
+      fetchJsonSafely('/api/auth/email-gate-access', {
+        method: 'POST',
+        body: JSON.stringify({ email: cleanEmail, source: 'vaave_sso' })
+      })
+        .then((res) => {
+          if (res.ok && res.data?.token && res.data?.user) {
+            login(res.data.token, res.data.user);
+            // Explicitly navigate directly to the dashboard
+            navigate('/dashboard', { replace: true });
+          } else {
+            setError(res.data?.error || 'Unable to establish authenticated session for alumni account.');
+          }
+        })
+        .catch(() => {
+          setError('Failed to connect to backend server to establish SSO session.');
+        })
+        .finally(() => {
+          setSubmitting(false);
+        });
     } else if (tokenParam && userParam) {
       try {
         const userObj = JSON.parse(decodeURIComponent(userParam));
         login(tokenParam, userObj);
-        if (redirectParam) {
+        if (redirectParam && redirectParam !== '/login') {
           navigate(redirectParam);
         } else {
-          navigate(userObj.role === 'ADMIN' ? '/admin' : '/dashboard');
+          navigate('/dashboard');
         }
       } catch (err) {
         setError('Failed to process sign-in response.');
@@ -61,7 +105,7 @@ export const LoginPage: React.FC = () => {
     }
   }, [searchParams, login, navigate]);
 
-  const isAuthenticatingSso = Boolean(searchParams.get('token') || searchParams.get('sso_token')) && !error;
+  const isAuthenticatingSso = Boolean(searchParams.get('token') || searchParams.get('sso_token') || searchParams.get('email')) && !error;
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
