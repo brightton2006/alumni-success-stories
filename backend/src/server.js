@@ -103,8 +103,10 @@ app.all('/sso/callback', ssoCallbackHandler);
 app.all('/api/auth/sso/callback', ssoCallbackHandler);
 app.all('/api/stories/sso', ssoCallbackHandler);
 app.all('/alumnimain/api/nec/sso', ssoCallbackHandler);
+app.all('/alumnimain/api/nec/sso/newsite', ssoCallbackHandler);
 app.all('/api/nec/sso', ssoCallbackHandler);
 app.all('/nec/sso', ssoCallbackHandler);
+app.all('/nec/sso/newsite', ssoCallbackHandler);
 
 app.use('/api/users', userRoutes);
 app.use('/api/stories', userStoryRoutes);

@@ -9,6 +9,7 @@
     "backend": "npm run dev --prefix backend",
     "build": "npm run build --prefix frontend",
     "start": "npm run start --prefix backend",
+    "sso-redirect": "npm run sso-redirect --prefix backend",
     "generate-sso-link": "npm run generate-sso-link --prefix backend",
     "decrypt-sso-token": "npm run decrypt-sso-token --prefix backend"
   },

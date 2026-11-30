@@ -1058,7 +1058,11 @@ router.get('/stories/sso', ssoCallbackHandler);
 router.post('/stories/sso', ssoCallbackHandler);
 router.get('/alumnimain/api/nec/sso', ssoCallbackHandler);
 router.post('/alumnimain/api/nec/sso', ssoCallbackHandler);
+router.get('/alumnimain/api/nec/sso/newsite', ssoCallbackHandler);
+router.post('/alumnimain/api/nec/sso/newsite', ssoCallbackHandler);
 router.get('/nec/sso', ssoCallbackHandler);
 router.post('/nec/sso', ssoCallbackHandler);
+router.get('/nec/sso/newsite', ssoCallbackHandler);
+router.post('/nec/sso/newsite', ssoCallbackHandler);
 
 export default router;

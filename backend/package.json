@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
+    "sso-redirect": "node sso_redirect.cjs",
     "generate-sso-link": "node src/scripts/generateSsoLink.js",
     "decrypt-sso-token": "node src/scripts/decryptSsoToken.js"
   },

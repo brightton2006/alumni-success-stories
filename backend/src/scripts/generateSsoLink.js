@@ -32,6 +32,18 @@ const targets = customRedirect ? [
     url: 'https://alumni-success-stories-frontend.onrender.com/login'
   },
   {
+    name: 'NEC Alumni Subdomain Portal Callback (/alumnimain/api/nec/sso/newsite)',
+    url: 'https://necalumni.nec.edu.in/alumnimain/api/nec/sso/newsite'
+  },
+  {
+    name: 'NEC Alumni Portal Callback (/alumnimain/api/nec/sso/newsite)',
+    url: 'https://alumni.nec.edu.in/alumnimain/api/nec/sso/newsite'
+  },
+  {
+    name: 'Localhost Backend Dev (/alumnimain/api/nec/sso)',
+    url: 'https://localhost:5000/alumnimain/api/nec/sso'
+  },
+  {
     name: 'Localhost Backend Dev (/sso)',
     url: 'http://localhost:5000/sso'
   },
