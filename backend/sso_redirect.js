@@ -2,7 +2,7 @@ import { buildSSORedirectURL } from 'vaave-sso-sdk';
 
 const params = { 
   client_id: "pmGbbv39yFwZfOB6", 
-  redirect_url: "https://necalumni.nec.edu.in/alumnimain/api/nec/sso/newsite", 
+  redirect_url: "https://necalumni.nec.edu.in/alumnimain/api/dashboard/sso", 
   server_domain: "alumni.nec.edu.in" 
 };
 
