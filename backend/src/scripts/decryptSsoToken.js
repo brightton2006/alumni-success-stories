@@ -10,8 +10,26 @@ const __dirname = path.dirname(__filename);
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 dotenv.config({ path: path.resolve(__dirname, '../../../.env') });
 
-const token = process.argv[2] || "sKK60I%2BvA%2BTW4fpxVgH7wjSa4otssuo6vkWVdYTrNqc%3D";
+const token = process.argv[2] || "";
 const client_secret = process.argv[3] || process.env.SSO_CLIENT_SECRET || process.env.SEED || "1xGzQKCekHbGLjAWqsB7vFzMJNpi+LjHscIMfeCpl5g="; 
+
+if (!token) {
+  console.log('\n======================================================');
+  console.log('   VAAVE SSO TOKEN DECRYPTOR');
+  console.log('======================================================');
+  console.log('❌ No token provided!\n');
+  console.log('Usage: node src/scripts/decryptSsoToken.js <sso_token> [client_secret]');
+  console.log('\nA valid SSO token is a 5-part JWE string (eyJ...) generated');
+  console.log('when an alumni authenticates through the SSO login link.');
+  console.log('The old placeholder token was not a real JWE token.\n');
+  console.log('Steps to get a real token:');
+  console.log('  1. Open the SSO link: npm run generate-sso-link');
+  console.log('  2. Authenticate as an alumni on alumni.nec.edu.in');
+  console.log('  3. Copy the ?token=eyJ... parameter from the callback URL');
+  console.log('  4. Run: node src/scripts/decryptSsoToken.js "eyJ..."');
+  console.log('======================================================\n');
+  process.exit(0);
+} 
 
 console.log('\n======================================================');
 console.log('   VAAVE SSO TOKEN DECRYPTOR');

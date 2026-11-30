@@ -222,8 +222,8 @@ export const LoginPage: React.FC = () => {
   const handleSsoLogin = () => {
     setError(null);
     setSsoSubmitting(true);
-    // Official NEC Alumni Success Stories SSO link
-    window.location.href = 'https://alumni.nec.edu.in/sso/auth/pmGbbv39yFwZfOB6/aHR0cHM6Ly9hbHVtbmktc3VjY2Vzcy1zdG9yaWVzLWJhY2tlbmQub25yZW5kZXIuY29tL3Nzbw==';
+    // Official NEC Alumni Success Stories SSO link (unique callback to /api/auth/sso/callback)
+    window.location.href = 'https://alumni.nec.edu.in/sso/auth/pmGbbv39yFwZfOB6/aHR0cHM6Ly9hbHVtbmktc3VjY2Vzcy1zdG9yaWVzLWJhY2tlbmQub25yZW5kZXIuY29tL2FwaS9hdXRoL3Nzby9jYWxsYmFjaw==';
   };
 
   const handleCustomClientIdSubmit = async (e: React.FormEvent) => {

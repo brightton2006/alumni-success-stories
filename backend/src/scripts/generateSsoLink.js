@@ -14,18 +14,18 @@ const serverDomain = process.env.SSO_SERVER_DOMAIN || 'alumni.nec.edu.in';
 const clientId = process.argv[3] || process.env.SSO_CLIENT_ID || 'pmGbbv39yFwZfOB6';
 const customRedirect = process.argv[2];
 
-const defaultRedirectUrl = 'https://alumni-success-stories-backend.onrender.com/sso';
+const defaultRedirectUrl = 'https://alumni-success-stories-backend.onrender.com/api/auth/sso/callback';
 
 const targets = customRedirect ? [
   { name: 'Custom Redirect', url: customRedirect }
 ] : [
   {
-    name: 'Alumni Project Render Backend /sso Callback (Recommended)',
-    url: 'https://alumni-success-stories-backend.onrender.com/sso'
+    name: 'Alumni Project Render Backend /api/auth/sso/callback (Recommended)',
+    url: 'https://alumni-success-stories-backend.onrender.com/api/auth/sso/callback'
   },
   {
-    name: 'Alumni Project Render Backend /api/auth/sso/callback',
-    url: 'https://alumni-success-stories-backend.onrender.com/api/auth/sso/callback'
+    name: 'Alumni Project Render Backend /sso (Legacy)',
+    url: 'https://alumni-success-stories-backend.onrender.com/sso'
   },
   {
     name: 'Alumni Project Render Frontend Login Direct',
