@@ -21,6 +21,7 @@ if (fs.existsSync(localEnvPath)) {
 
 import authRoutes, { ssoCallbackHandler } from './routes/authRoutes.js';
 import successStoriesRoutes from './routes/sso/successStories.routes.js';
+import { handleWebinarSSO } from './controller/sso/successStories.controller.js';
 import userRoutes from './routes/userRoutes.js';
 import publicStoryRoutes from './routes/publicStoryRoutes.js';
 import userStoryRoutes from './routes/userStoryRoutes.js';
@@ -102,16 +103,17 @@ app.use('/api/stories', successStoriesRoutes);
 app.use('/api/dashboard', successStoriesRoutes);
 app.use('/dashboard', successStoriesRoutes);
 
+// NEC Alumni Custom Path SSO Endpoints (/alumnimain/api/nec/sso/newsite)
+app.all('/alumnimain/api/nec/sso/newsite', handleWebinarSSO);
+app.all('/alumnimain/api/nec/sso', handleWebinarSSO);
+app.all('/nec/sso/newsite', handleWebinarSSO);
+app.all('/nec/sso', handleWebinarSSO);
+
 // SSO Callbacks (handles other callback path variations for Alumni Success Stories)
-app.all('/sso', ssoCallbackHandler);
-app.all('/api/sso', ssoCallbackHandler);
-app.all('/sso/callback', ssoCallbackHandler);
+app.all('/sso', handleWebinarSSO);
+app.all('/api/sso', handleWebinarSSO);
+app.all('/sso/callback', handleWebinarSSO);
 app.all('/api/auth/sso/callback', ssoCallbackHandler);
-app.all('/alumnimain/api/nec/sso', ssoCallbackHandler);
-app.all('/alumnimain/api/nec/sso/newsite', ssoCallbackHandler);
-app.all('/api/nec/sso', ssoCallbackHandler);
-app.all('/nec/sso', ssoCallbackHandler);
-app.all('/nec/sso/newsite', ssoCallbackHandler);
 
 app.use('/api/users', userRoutes);
 app.use('/api/stories', userStoryRoutes);
